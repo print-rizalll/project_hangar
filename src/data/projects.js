@@ -1,29 +1,32 @@
 export const projects = [
   {
     id: 1,
-    title: 'Sistem Booking & Dashboard UMKM',
+    title: 'TravelHub — Booking & AI Assistant',
     category: 'Web',
+    image: '/images/project-1.jpg',
     description:
-      'Aplikasi web pemesanan jadwal lengkap dengan verifikasi QR code, dashboard admin, dan ekspor laporan otomatis.',
-    tech: ['Python', 'Django', 'SQLite', 'Tailwind CSS'],
-    github: 'https://github.com/username/link-repo-kamu-1',
+      'Aplikasi web pemesanan paket wisata full-stack dengan dashboard admin, verifikasi QR code, ekspor Excel/PDF, dan chatbot AI terintegrasi.',
+    tech: ['Python', 'Django', 'SQLite', 'Gemini API'],
+    github: 'https://github.com/print-rizalll',
   },
   {
     id: 2,
-    title: 'CV Analyzer & ATS Scorer',
+    title: 'CV Analyzer & Document Assistant',
     category: 'AI',
+    image: '/images/project-2.jpg',
     description:
-      'Web analisis kecocokan CV berformat PDF terhadap deskripsi lowongan kerja beserta saran perbaikan berbasis AI.',
-    tech: ['Python', 'Gemini API', 'Streamlit'],
-    github: 'https://github.com/username/link-repo-kamu-2',
+      'Eksplorasi integrasi LLM untuk analisis dokumen PDF, pencocokan kata kunci, dan otomatisasi ringkasan berbasis API.',
+    tech: ['Python', 'Gemini API', 'React'],
+    github: 'https://github.com/print-rizalll',
   },
   {
     id: 3,
-    title: 'Web Security Header Auditor',
+    title: 'Linux Server, Networking & OSINT Lab',
     category: 'Tools',
+    image: '/images/project-3.jpg',
     description:
-      'Tool CLI untuk memeriksa status SSL/TLS, HTTP security headers, dan konfigurasi DNS dasar sebuah domain.',
-    tech: ['Go', 'CLI', 'Networking'],
-    github: 'https://github.com/username/link-repo-kamu-3',
+      'Konfigurasi infrastruktur jaringan (VLAN, OSPF, NAT, ACL), pengerasan server Ubuntu dengan UFW/AppArmor, serta lab rekognisi OSINT.',
+    tech: ['Ubuntu Server', 'Networking', 'UFW', 'OSINT'],
+    github: 'https://github.com/print-rizalll',
   },
 ]
