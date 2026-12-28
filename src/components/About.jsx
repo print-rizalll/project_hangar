@@ -76,7 +76,7 @@ export default function About() {
           </h2>
 
           <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Saya mahasiswa Teknik Informatika di{' '}
+            Saya mahasiswa Informatika di{' '}
             <span className="font-medium text-white">
               Universitas Mulawarman
             </span>{' '}
