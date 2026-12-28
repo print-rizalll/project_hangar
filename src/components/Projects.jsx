@@ -113,7 +113,7 @@ export default function Projects() {
                     href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex w-full items-center justify-between rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-sky-400 hover:bg-sky-500 hover:text-slate-950"
+                    className="flex w-full items-center justify-center rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-sky-400 hover:bg-sky-500 hover:text-slate-950"
                   >
                     <span className="flex items-center gap-2">
                       <svg
@@ -125,7 +125,7 @@ export default function Projects() {
                       </svg>
                       GitHub
                     </span>
-                    <span className="transition group-hover:translate-x-0.5">→</span>
+                    <span></span>
                   </a>
                 </div>
               </div>
