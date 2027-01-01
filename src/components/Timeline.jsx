@@ -1,73 +1,49 @@
 import { useState } from 'react'
 import { educationList, experienceList } from '../data/timeline'
 
+const tabs = [
+  { id: 'education', label: 'Pendidikan', items: educationList },
+  { id: 'experience', label: 'Pengalaman', items: experienceList },
+]
+
 export default function Timeline() {
   const [activeTab, setActiveTab] = useState('education')
-  const items = activeTab === 'education' ? educationList : experienceList
+  const { items } = tabs.find((tab) => tab.id === activeTab)
 
   return (
-    <div id="timeline" className="border-t border-slate-800/80 pt-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-sky-400">
-            Journey
-          </span>
-          <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">
-            Pendidikan & Pengalaman
-          </h3>
-        </div>
+    <div id="timeline" className="mt-8">
+      <h3 className="text-lg font-semibold text-ink">Riwayat</h3>
 
-        <div className="inline-flex w-fit rounded-xl border border-slate-800 bg-slate-950/80 p-1">
+      <div className="mt-2 flex gap-6 border-b border-line">
+        {tabs.map((tab) => (
           <button
+            key={tab.id}
             type="button"
-            onClick={() => setActiveTab('education')}
-            className={`cursor-pointer rounded-lg px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${
-              activeTab === 'education'
-                ? 'bg-sky-500 text-slate-950 shadow-sm shadow-sky-500/30'
-                : 'text-slate-300 hover:text-white'
+            onClick={() => setActiveTab(tab.id)}
+            aria-pressed={activeTab === tab.id}
+            className={`-mb-px cursor-pointer border-b-2 py-2 text-sm font-medium transition-colors ${
+              activeTab === tab.id
+                ? 'border-accent text-ink'
+                : 'border-transparent text-muted hover:text-ink'
             }`}
           >
-            Pendidikan
+            {tab.label}
           </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('experience')}
-            className={`cursor-pointer rounded-lg px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${
-              activeTab === 'experience'
-                ? 'bg-sky-500 text-slate-950 shadow-sm shadow-sky-500/30'
-                : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            Pengalaman
-          </button>
-        </div>
-      </div>
-
-      <div className="relative mt-7 border-l border-slate-800 pl-6 sm:pl-7">
-        {items.map((item) => (
-          <div
-            key={`${activeTab}-${item.title}`}
-            className="relative mb-4 last:mb-0"
-          >
-            <span className="absolute -left-[31px] top-4 flex h-3 w-3 items-center justify-center rounded-full border-2 border-sky-400 bg-slate-950 sm:-left-[35px]" />
-
-            <div className="rounded-2xl border border-slate-800/90 bg-slate-950/60 p-4 transition duration-300 hover:border-sky-400/40 hover:bg-slate-900/70">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="text-base font-bold text-white">{item.title}</h4>
-                <span className="rounded-md bg-sky-400/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-400">
-                  {item.period}
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs font-medium text-slate-300 sm:text-sm">
-                {item.subtitle}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
-                {item.description}
-              </p>
-            </div>
-          </div>
         ))}
       </div>
+
+      <ol>
+        {items.map((item) => (
+          <li key={`${activeTab}-${item.title}`} className="grid gap-1 border-b border-line py-4 md:grid-cols-12 md:gap-8">
+            <p className="text-sm text-muted md:col-span-3">{item.period}</p>
+            <div className="md:col-span-9">
+              <h4 className="text-base font-semibold text-ink">{item.title}</h4>
+              <p className="text-sm text-accent">{item.subtitle}</p>
+              <p className="mt-1 max-w-2xl text-sm text-body">{item.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }

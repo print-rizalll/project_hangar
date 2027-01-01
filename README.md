@@ -2,20 +2,21 @@
 
 Website portofolio pribadi berbasis **Single Page Application (SPA)** untuk menampilkan profil, keahlian teknis, riwayat pendidikan dan pengalaman, serta daftar proyek mandiri milik **Muhammad Fahrizal Dani** (Mahasiswa S1 Teknik Informatika, Universitas Mulawarman).
 
-Dirancang dengan tema gelap modern (*dark mode*), latar pola grid dengan *ambient glow*, tata letak padat bergaya bento-grid, responsif di desktop maupun perangkat mobile, serta dibangun **tanpa library animasi atau UI tambahan** di luar React dan Tailwind CSS.
+Bertema putih dengan satu aksen hijau, responsif, dan dibangun **tanpa library UI atau animasi** di luar React dan Tailwind CSS.
 
 ---
 
-## Fitur & Fungsi Utama
+## Fitur
 
-- **Floating Glass Navbar & Menu Mobile:** Navigasi 3 zona dengan efek *blur* kaca (`Home`, `About`, `Projek`), pintasan ikon GitHub & LinkedIn, tombol `Kontak`, serta *hamburger menu* responsif untuk layar HP.
-- **Hero Section Bergaya Developer:** Dilengkapi *status strip* di bagian atas, ringkasan *Core Technologies*, kartu terminal `~/rizal.json` (dengan nomor baris, mini konsol `status --check`, dan *status bar*), serta dua kartu bento ringkas.
-- **About Me Dinamis:** Komposisi foto profil rasio portrait (`4:5`) dengan lapisan bingkai miring, *ambient glow*, *floating glass badges*, bio singkat, dan 3 kartu fokus utama.
-- **Panel *More About Me* (Expandable):** Menyembunyikan bagian **Tech Stack & Keahlian** (18 *tools* dalam 3 kartu bento grid 2 kolom) dan **Timeline Pendidikan & Pengalaman** (dilengkapi tab pergantian) dengan transisi buka-tutup halus berbasis CSS Grid.
-- **Katalog Projek & Filter Kategori:** Menampilkan kartu proyek dengan *thumbnail* `16:9` (dilengkapi *fallback* otomatis jika file gambar belum tersedia), filter dinamis (`Semua`, `Web`, `AI`, `Tools`), serta tombol penuh menuju repositori GitHub.
-- **Kontak Interaktif & Toast Notification:** Menyediakan tombol `mailto:`, tombol **Salin Email** berbasis Clipboard API dengan notifikasi *toast*, serta tautan langsung ke GitHub dan LinkedIn.
-- **Animasi Scroll Ringan:** Menggunakan `IntersectionObserver` bawaan browser lewat komponen `Reveal.jsx` untuk memunculkan elemen secara halus saat halaman digulir.
-- **Favicon & Pratinjau Tautan (SEO):** Menggunakan `favicon.svg` kustom serta *meta tag* Open Graph & Twitter Card di `index.html` untuk tampilan pratinjau yang rapi saat tautan dibagikan.
+- Navbar yang menandai bagian yang sedang dibaca, dengan menu mobile.
+- Animasi reveal saat scroll (`Reveal.jsx`), mati kalau perangkat meminta *reduced motion*.
+- Bagian Tentang dengan panel buka-tutup untuk skill dan riwayat.
+- Projek dengan filter kategori. Projek pertama di `src/data/projects.js` tampil paling besar.
+- Tombol kirim email dan salin email dengan notifikasi.
+
+## Panduan Desain
+
+Warna, huruf, ukuran, dan radius ada di blok `@theme` pada `src/index.css`.
 
 ---
 
@@ -37,38 +38,13 @@ Dirancang dengan tema gelap modern (*dark mode*), latar pola grid dengan *ambien
 ## Struktur Proyek
 
 ```text
-hangar/
-├── public/
-│   ├── favicon.svg           # Ikon kustom tab browser
-│   ├── icons.svg             # Sprite SVG bawaan template
-│   └── images/               # Aset gambar statis (foto, thumbnail, OG preview)
-│       ├── profile.jpg
-│       ├── project-1.jpg
-│       ├── project-2.jpg
-│       ├── project-3.jpg
-│       └── og-preview.png
-├── src/
-│   ├── components/
-│   │   ├── About.jsx         # Bagian About Me + panel More About Me
-│   │   ├── Hero.jsx          # Hero, status strip, terminal ~/rizal.json & bento
-│   │   ├── Navbar.jsx        # Floating glass navbar & menu mobile
-│   │   ├── Projects.jsx      # Katalog projek, filter kategori & tombol GitHub
-│   │   ├── Reveal.jsx        # Wrapper animasi scroll (IntersectionObserver)
-│   │   ├── Skills.jsx        # Grid Tech Stack & Keahlian (18 tools)
-│   │   └── Timeline.jsx      # Timeline tab Pendidikan & Pengalaman
-│   ├── data/
-│   │   ├── projects.js       # Data daftar proyek (judul, kategori, tech, repo)
-│   │   └── timeline.js       # Data riwayat pendidikan & pengalaman
-│   ├── App.jsx               # Root layout, background grid, footer & toast
-│   ├── index.css             # Konfigurasi Tailwind CSS v4 & pola grid
-│   └── main.jsx              # Entry point React ke DOM
-├── .gitignore
-├── eslint.config.js          # Aturan pemeriksaan kode ESLint
-├── index.html                # Kerangka HTML tunggal + meta tag Open Graph
-├── package.json              # Daftar dependensi & skrip npm
-├── package-lock.json
-├── README.md
-└── vite.config.js            # Konfigurasi Vite, React & Tailwind plugin
+src/
+├── components/   # Navbar, Hero, ProfileCode, About, Skills, Timeline, Projects, Reveal, Icons
+├── data/         # projects.js, timeline.js, profile.js, links.js
+├── App.jsx       # Layout utama, kontak & notifikasi
+├── hooks.js      # Penanda bagian aktif di navbar
+├── index.css     # Token desain & kelas bersama
+└── main.jsx
 ```
 
 ---
@@ -116,10 +92,10 @@ Letakkan file gambar lokal di dalam folder `public/images/` dengan penamaan beri
 
 | Nama File | Fungsi | Rasio Ideal |
 | :--- | :--- | :--- |
-| `profile.jpg` | Foto profil di bagian *About Me* | `4:5` (Portrait) |
-| `project-1.jpg` | Thumbnail proyek 1 (*TravelHub*) | `16:9` (Landscape) |
-| `project-2.jpg` | Thumbnail proyek 2  | `16:9` (Landscape) |
-| `project-3.jpg` | Thumbnail proyek 3  | `16:9` (Landscape) |
+| `profile.png` | Foto profil di bagian *About Me* | `4:5` (Portrait) |
+| `project-1.png` | Thumbnail proyek 1 (*TravelHub*) | `16:9` (Landscape) |
+| `project-2.png` | Thumbnail proyek 2  | `16:9` (Landscape) |
+| `project-3.png` | Thumbnail proyek 3  | `16:9` (Landscape) |
 | `og-preview.png` | Gambar pratinjau WhatsApp / LinkedIn | `1200×630` px |
 
 ---

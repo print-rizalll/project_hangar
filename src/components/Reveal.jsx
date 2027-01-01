@@ -1,24 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 
+// Memunculkan isi secara halus saat masuk layar, sekali per elemen.
 export default function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const element = ref.current
-    if (!element) return
-
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.unobserve(element)
-        }
+        if (!entry.isIntersecting) return
+        setIsVisible(true)
+        observer.disconnect()
       },
-      { threshold: 0.12 }
+      { rootMargin: '0px 0px -48px 0px' },
     )
 
-    observer.observe(element)
+    observer.observe(ref.current)
     return () => observer.disconnect()
   }, [])
 
@@ -26,9 +23,7 @@ export default function Reveal({ children, delay = 0, className = '' }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-      } ${className}`}
+      className={`reveal ${isVisible ? 'is-visible' : ''} ${className}`}
     >
       {children}
     </div>
